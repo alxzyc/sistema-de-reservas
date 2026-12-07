@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The home route loads public restaurant settings with TanStack Query and renders the shared SlotPicker; selecting a slot does not create a reservation.

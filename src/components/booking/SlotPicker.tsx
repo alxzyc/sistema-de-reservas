@@ -3,6 +3,7 @@
  * Reused by the booking page and the "change reservation" page.
  */
 import { useQuery } from "@tanstack/react-query";
+import { useHydrated } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { slotsQuery, type Settings } from "@/lib/queries";
 import { dateKey, formatTime, errorMessage } from "@/lib/booking";
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function SlotPicker({ settings, date, party, slot, onDate, onParty, onSlot }: Props) {
+  const hydrated = useHydrated();
   const tz = settings.timezone;
   const today = dateKey(new Date(), tz);
   const max = dateKey(new Date(Date.now() + settings.max_advance_days * 86_400_000), tz);
@@ -31,6 +33,7 @@ export function SlotPicker({ settings, date, party, slot, onDate, onParty, onSlo
         <label className="space-y-1.5">
           <span className="text-sm font-semibold">Data</span>
           <input
+            disabled={!hydrated}
             type="date"
             className="h-12 w-full rounded-lg border border-input bg-card px-3 text-base"
             min={today}
@@ -45,6 +48,7 @@ export function SlotPicker({ settings, date, party, slot, onDate, onParty, onSlo
         <label className="space-y-1.5">
           <span className="text-sm font-semibold">Pessoas</span>
           <select
+            disabled={!hydrated}
             className="h-12 w-full rounded-lg border border-input bg-card px-3 text-base"
             value={party}
             onChange={(e) => {
@@ -83,6 +87,7 @@ export function SlotPicker({ settings, date, party, slot, onDate, onParty, onSlo
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Horários">
             {slots.data.map((s) => (
               <button
+                disabled={!hydrated}
                 key={s}
                 type="button"
                 role="radio"
