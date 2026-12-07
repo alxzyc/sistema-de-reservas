@@ -89,7 +89,6 @@ O projeto utiliza uma arquitetura baseada em tecnologias leves e eficientes, pri
 - Git e GitHub
 - npm
 - Variáveis de ambiente com dotenv
-- Lovable para desenvolvimento e evolução da interface
 
 ---
 
@@ -291,7 +290,7 @@ Seus principais objetivos são:
 
 **Mesa Perfeita** é um projeto de desenvolvimento web com foco em gerenciamento de reservas e automação de processos.
 
-🔗 **Aplicação:** [mesa-perfeita-reservation-table.lovable.app](https://mesaperfeita.vercel.app/)
+🔗 **Aplicação:** [Mesa Perfeita](https://mesaperfeita.vercel.app/)
 
 
 ---
