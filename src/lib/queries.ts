@@ -1,6 +1,7 @@
 /** Shared react-query options for public data. */
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 
 export const settingsQuery = queryOptions({
   queryKey: ["settings"],
@@ -12,7 +13,7 @@ export const settingsQuery = queryOptions({
   staleTime: 60_000,
 });
 
-export type Settings = Awaited<ReturnType<typeof settingsQuery.queryFn & ((...a: never[]) => unknown)>>;
+export type Settings = Tables<"settings">;
 
 export const closedDaysQuery = queryOptions({
   queryKey: ["closed_days"],
