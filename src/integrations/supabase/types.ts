@@ -19,6 +19,7 @@ export type Database = {
           day: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           reason?: string
@@ -47,6 +48,7 @@ export type Database = {
           table_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_until: string
           code: string
@@ -100,6 +102,7 @@ export type Database = {
           id: string
           number: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           area?: string
@@ -126,13 +129,14 @@ export type Database = {
           max_advance_days: number
           max_party: number
           min_advance_min: number
-          opening_hours: Json
+          opening_hours: NonNullable<Json>
           phone: string
           restaurant_name: string
           slot_interval_min: number
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           buffer_min?: number
           duration_min?: number
@@ -140,7 +144,7 @@ export type Database = {
           max_advance_days?: number
           max_party?: number
           min_advance_min?: number
-          opening_hours?: Json
+          opening_hours?: NonNullable<Json>
           phone?: string
           restaurant_name?: string
           slot_interval_min?: number
@@ -154,7 +158,7 @@ export type Database = {
           max_advance_days?: number
           max_party?: number
           min_advance_min?: number
-          opening_hours?: Json
+          opening_hours?: NonNullable<Json>
           phone?: string
           restaurant_name?: string
           slot_interval_min?: number
@@ -169,6 +173,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
