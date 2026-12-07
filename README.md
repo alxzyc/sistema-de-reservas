@@ -6,7 +6,7 @@ O Mesa Perfeita é uma aplicação web desenvolvida para simplificar e moderniza
 
 O projeto foi desenvolvido com foco em automação, organização operacional, experiência do usuário e prevenção de conflitos de agendamento.
 
-🔗 **Demonstração:** [Acessar Mesa Perfeita](https://mesa-perfeita-reservation-table.lovable.app)
+🔗 **Demonstração:** [Acessar Mesa Perfeita](https://mesaperfeita.vercel.app/)
 
 ---
 
@@ -291,7 +291,7 @@ Seus principais objetivos são:
 
 **Mesa Perfeita** é um projeto de desenvolvimento web com foco em gerenciamento de reservas e automação de processos.
 
-🔗 **Aplicação:** [mesa-perfeita-reservation-table.lovable.app](https://mesa-perfeita-reservation-table.lovable.app)
+🔗 **Aplicação:** [mesa-perfeita-reservation-table.lovable.app](https://mesaperfeita.vercel.app/)
 
 
 ---
