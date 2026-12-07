@@ -123,6 +123,7 @@ export type Database = {
       }
       settings: {
         Row: {
+          address: string
           buffer_min: number
           duration_min: number
           id: number
@@ -138,6 +139,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          address?: string
           buffer_min?: number
           duration_min?: number
           id?: number
@@ -152,6 +154,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          address?: string
           buffer_min?: number
           duration_min?: number
           id?: number

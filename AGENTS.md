@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The home route loads public restaurant settings with TanStack Query and renders the shared SlotPicker; selecting a slot does not create a reservation.
+- ReservationForm creates reservations through the atomic database RPC; details are read only by random private token, and pending status must never be presented as restaurant-approved.

@@ -8,6 +8,13 @@
       "when": 1795663490134,
       "tag": "0000_reservations_system",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796657080176,
+      "tag": "0001_add_restaurant_address",
+      "breakpoints": true
     }
   ]
 }

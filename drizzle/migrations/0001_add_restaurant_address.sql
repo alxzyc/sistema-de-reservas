@@ -1,0 +1,2 @@
+ALTER TABLE public.settings ADD COLUMN address text NOT NULL DEFAULT '';
+COMMENT ON COLUMN public.settings.address IS 'Public restaurant address displayed on reservation details; empty until supplied by the owner.';
