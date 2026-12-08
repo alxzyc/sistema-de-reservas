@@ -2,7 +2,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { dateKey, minutesOfDay, zonedInstant } from "@/lib/booking";
+import { minutesOfDay, zonedInstant } from "@/lib/booking";
 
 const DEMO_STORAGE_KEY = "mesa-perfeita-demo-reservations";
 const DEMO_SETTINGS: Tables<"settings"> = {
@@ -51,6 +51,7 @@ export type Settings = Tables<"settings">;
 export const closedDaysQuery = queryOptions({
   queryKey: ["closed_days"],
   queryFn: async () => {
+    if (!isSupabaseConfigured()) return [];
     const { data, error } = await supabase.from("closed_days").select("*").order("day");
     if (error) throw error;
     return data;
