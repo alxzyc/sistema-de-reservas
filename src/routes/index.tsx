@@ -5,10 +5,8 @@ import { CalendarDays, Phone, Utensils } from "lucide-react";
 import { SlotPicker } from "@/components/booking/SlotPicker";
 import { ReservationForm } from "@/components/booking/ReservationForm";
 import { isSupabaseConfigured, settingsQuery } from "@/lib/queries";
-import { formatTime } from "@/lib/booking";
+import { dateKey, formatTime } from "@/lib/booking";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
   pendingComponent: () => <main className="min-h-screen p-8" role="status">Carregando o restaurante…</main>,
@@ -57,7 +55,7 @@ function LoadingError() {
 function Index() {
   const { data: settings } = useSuspenseQuery(settingsQuery);
   const demoMode = !isSupabaseConfigured();
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(() => demoMode ? dateKey(new Date(), settings.timezone) : "");
   const [party, setParty] = useState(2);
   const [slot, setSlot] = useState<string | null>(null);
   return (
