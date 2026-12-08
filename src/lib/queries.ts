@@ -6,6 +6,13 @@ import type { Tables } from "@/integrations/supabase/types";
 export const settingsQuery = queryOptions({
   queryKey: ["settings"],
   queryFn: async () => {
+    const serverEnv = typeof process !== "undefined" ? process.env : undefined;
+    const hasSupabaseUrl = import.meta.env["VITE_SUPABASE_URL"] || serverEnv?.["SUPABASE_URL"];
+    const hasSupabaseKey = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || serverEnv?.["SUPABASE_PUBLISHABLE_KEY"];
+    if (!hasSupabaseUrl || !hasSupabaseKey) {
+      throw new Error("As reservas online estão temporariamente indisponíveis.");
+    }
+
     const { data, error } = await supabase.from("settings").select("*").eq("id", 1).single();
     if (error) throw error;
     return data;

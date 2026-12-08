@@ -29,7 +29,29 @@ export const Route = createFileRoute("/")({
 
 function LoadingError() {
   const router = useRouter();
-  return <main className="mx-auto max-w-lg p-8"><h1 className="text-3xl">Não foi possível carregar o restaurante.</h1><button className="mt-6 rounded-lg bg-primary px-5 py-3 text-primary-foreground" onClick={() => router.invalidate()}>Tentar novamente</button></main>;
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-5 font-display text-xl">
+          <Utensils className="size-5 text-primary" aria-hidden />
+          Mesa Perfeita
+        </div>
+      </header>
+      <main className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
+        <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-primary">À mesa, bons momentos</p>
+        <h1 className="max-w-2xl text-4xl leading-tight sm:text-6xl">As reservas online estarão disponíveis em breve.</h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          O atendimento online está temporariamente indisponível. Tente novamente mais tarde.
+        </p>
+        <button
+          className="mt-8 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground"
+          onClick={() => router.invalidate()}
+        >
+          Tentar novamente
+        </button>
+      </main>
+    </div>
+  );
 }
 
 function Index() {
