@@ -1,12 +1,15 @@
-import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useRouter, useHydrated, type ErrorComponentProps } from "@tanstack/react-router";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { reservationQuery } from "@/lib/reservations";
-import { settingsQuery } from "@/lib/queries";
+import { isSupabaseConfigured, settingsQuery } from "@/lib/queries";
 import { formatDateLong, formatTime, STATUS_LABEL } from "@/lib/booking";
 
 export const Route = createFileRoute("/reserva/$token")({
-  loader: async ({ context, params }) => { await Promise.all([context.queryClient.ensureQueryData(reservationQuery(params.token)), context.queryClient.ensureQueryData(settingsQuery)]); },
+  loader: async ({ context, params }) => {
+    await context.queryClient.ensureQueryData(settingsQuery);
+    if (isSupabaseConfigured()) await context.queryClient.ensureQueryData(reservationQuery(params.token));
+  },
   pendingComponent: () => <main className="p-8" role="status">Buscando sua reserva…</main>,
   errorComponent: ReservationError,
   notFoundComponent: () => <main className="p-8">Reserva não encontrada.</main>,
@@ -25,10 +28,15 @@ function ReservationError({ reset }: ErrorComponentProps) {
 
 function ReservationPage() {
   const { token } = Route.useParams();
-  const { data: reservation } = useSuspenseQuery(reservationQuery(token));
+  const hydrated = useHydrated();
+  const reservationResult = useQuery({ ...reservationQuery(token), enabled: isSupabaseConfigured() || hydrated });
   const { data: settings } = useSuspenseQuery(settingsQuery);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  if (reservationResult.isLoading || !reservationResult.data) {
+    return <main className="mx-auto max-w-xl p-8"><h1 className="text-3xl">{reservationResult.isLoading ? "Buscando sua reserva…" : "Reserva não encontrada"}</h1><p className="mt-4">{!isSupabaseConfigured() ? "No modo de demonstração, os dados ficam apenas no navegador em que a reserva foi criada." : "Confira se você abriu o link privado completo da sua reserva."}</p><Link className="mt-5 inline-flex underline" to="/">Voltar ao início</Link></main>;
+  }
+  const reservation = reservationResult.data;
   return <main className="mx-auto max-w-2xl px-5 py-10"><Link to="/" className="text-sm font-semibold text-primary">← Voltar ao restaurante</Link><section className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-10"><p className="text-xs font-bold uppercase tracking-widest text-primary">{settings.restaurant_name}</p><h1 className="mt-3 text-4xl">Sua reserva</h1><p className="mt-3 text-muted-foreground">Tudo que você precisa saber para sua visita.</p><div className="my-6 rounded-xl bg-accent p-4"><p className="font-bold">{STATUS_LABEL[reservation.status]}</p><p className="mt-1 text-sm">{reservation.status === "pendente" ? "Sua reserva foi registrada e aguarda confirmação do restaurante." : "Confira abaixo os dados e o status atual da sua reserva."}</p></div><dl className="grid gap-6 sm:grid-cols-2">{[
     ["Código da reserva", reservation.code], ["Em nome de", reservation.name],
     ["Data", formatDateLong(reservation.starts_at, settings.timezone)], ["Horário", `${formatTime(reservation.starts_at, settings.timezone)} (${settings.timezone})`],
